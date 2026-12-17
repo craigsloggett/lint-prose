@@ -3,23 +3,26 @@ name: Lint Prose
 description: A composite action for linting prose.
 
 inputs:
-  my-input:
-    description: The input this composite action accepts.
+  vale-version:
+    description: The version of Vale to use.
+    default: 3.32.0
     required: false
-    default: The default description.
-
-outputs:
-  my-output:
-    description: The output this composite action produces.
-    value: steps.workflow-step.outputs.my-output
+  package:
+    description: The Vale package to lint with in a repository without a `.vale.ini`.
+    default: https://github.com/craigsloggett/vale-plain/releases/latest/download/Plain.zip
+    required: false
 
 runs:
   using: composite
   steps:
-    - name: Workflow Step
-      id: workflow-step
-      run: |-
-        printf 'my-output=%s\n' "${MY_INPUT}" >> "${GITHUB_OUTPUT}"
+    - name: Setup Vale
+      run: ${{ github.action_path }}/src/setup-vale.sh
       shell: sh
       env:
-        MY_INPUT: inputs.my-input
+        VALE_VERSION: ${{ inputs.vale-version }}
+
+    - name: Lint Prose
+      run: ${{ github.action_path }}/src/lint-prose.sh
+      shell: sh
+      env:
+        PACKAGE: ${{ inputs.package }}
