@@ -27,7 +27,7 @@ mkdir -p "${config_dir}"
 
 cat >"${config}" <<EOF
 StylesPath = ${config_dir}/styles
-Packages = https://github.com/craigsloggett/vale-plain/releases/download/v0.2.1/Plain.zip
+Packages = https://github.com/craigsloggett/vale-plain/releases/download/v0.2.2/Plain.zip
 EOF
 
 printf '%s\n' "config=${config}" >>"${GITHUB_OUTPUT}"
