@@ -1,10 +1,10 @@
-name: My Composite Action
+name: Lint Prose
 
-description: A composite action that ...
+description: A composite action for linting prose.
 
 inputs:
   my-input:
-    description: This is my input, there is no other input like it.
+    description: The input this composite action accepts.
     required: false
     default: The default description.
 
