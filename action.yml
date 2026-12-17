@@ -7,10 +7,6 @@ inputs:
     description: The version of Vale to use.
     default: 3.32.0
     required: false
-  package:
-    description: The Vale package to lint with in a repository without a `.vale.ini`.
-    default: https://github.com/craigsloggett/vale-plain/releases/latest/download/Plain.zip
-    required: false
 
 runs:
   using: composite
@@ -21,8 +17,13 @@ runs:
       env:
         VALE_VERSION: ${{ inputs.vale-version }}
 
+    - name: Configure Vale
+      id: configure
+      run: ${{ github.action_path }}/src/emit-vale-ini.sh
+      shell: sh
+
     - name: Lint Prose
       run: ${{ github.action_path }}/src/lint-prose.sh
       shell: sh
       env:
-        PACKAGE: ${{ inputs.package }}
+        CONFIG: ${{ steps.configure.outputs.config }}

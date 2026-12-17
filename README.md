@@ -2,10 +2,11 @@
 
 A composite action for linting prose with [Vale](https://vale.sh).
 
-The action lints the tracked files of the repository. A repository with a
-`.vale.ini` at its root keeps that configuration. Any other repository is linted
-with the [Plain](https://github.com/craigsloggett/vale-plain) package, so it can
-omit Vale configuration.
+The action lints the tracked files of the repository. A repository with its own
+Vale configuration keeps it. Any other repository is linted with a default
+configuration that loads release `v0.2.0` of the
+[Plain](https://github.com/craigsloggett/vale-plain) package, so it can omit
+Vale configuration. The action writes the default outside the workspace.
 
 ## Usage
 
@@ -45,10 +46,9 @@ Plain.Semicolon = NO
 
 ## Inputs
 
-| Input          | Required | Default                                                                          | Description                                                          |
-| -------------- | -------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `vale-version` | No       | `3.32.0`                                                                         | The version of Vale to use.                                          |
-| `package`      | No       | `https://github.com/craigsloggett/vale-plain/releases/latest/download/Plain.zip` | The Vale package to lint with in a repository without a `.vale.ini`. |
+| Input          | Required | Default  | Description                 |
+| -------------- | -------- | -------- | --------------------------- |
+| `vale-version` | No       | `3.32.0` | The version of Vale to use. |
 
 ## Outputs
 
