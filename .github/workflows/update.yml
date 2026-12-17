@@ -1,0 +1,42 @@
+name: Update
+
+on:
+  schedule:
+    - cron: 0 10 * * 1
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  plain:
+    name: Plain Package
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Get Latest Release
+        id: latest
+        run: >-
+          printf 'tag=%s\n' "$(gh release view --repo craigsloggett/vale-plain --json tagName --jq .tagName)"
+          >>"${GITHUB_OUTPUT}"
+        shell: sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Bump Package
+        uses: craigsloggett/bump-version@59822a1a4e4797936f4848844f413ce25e794633 # v1.1.2
+        with:
+          file: src/emit-vale-ini.sh
+          key: Packages
+          version: >-
+            https://github.com/craigsloggett/vale-plain/releases/download/${{ steps.latest.outputs.tag }}/Plain.zip
+
+      - name: Open Pull Request
+        uses: craigsloggett/create-github-pull-request@29f3cbd0faff8c1bc2bfebc5cf1598fb8b6f417e # v1.1.0
+        with:
+          title: 'chore(deps): Bump vale-plain to ${{ steps.latest.outputs.tag }}'
+          body: Pins the default configuration to release `${{ steps.latest.outputs.tag }}` of the `Plain` package.
+          branch: bump-vale-plain-to-${{ steps.latest.outputs.tag }}
