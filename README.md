@@ -49,7 +49,3 @@ Plain.Semicolon = NO
 | Input          | Required | Default  | Description                 |
 | -------------- | -------- | -------- | --------------------------- |
 | `vale-version` | No       | `3.32.0` | The version of Vale to use. |
-
-## Outputs
-
-The action doesn't set any outputs.
