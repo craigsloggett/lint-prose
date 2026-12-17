@@ -4,7 +4,7 @@ A composite action for linting prose with [Vale](https://vale.sh).
 
 The action lints the tracked files of the repository. A repository with its own
 Vale configuration keeps it. Any other repository is linted with a default
-configuration that loads release `v0.1.0` of the
+configuration that loads release `v0.2.0` of the
 [Plain](https://github.com/craigsloggett/vale-plain) package, so it can omit
 Vale configuration. The action writes the default outside the workspace.
 
