@@ -44,4 +44,4 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Lint Prose
-        uses: craigsloggett/lint-prose@df594691761e305c1e46fde85029f24e1849106a # v0.1.0
+        uses: craigsloggett/lint-prose@257e0ce367b720d11461a920f3b1142aa2c570b7 # v0.2.3
